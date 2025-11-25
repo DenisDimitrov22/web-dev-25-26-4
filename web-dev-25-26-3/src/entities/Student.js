@@ -36,13 +36,21 @@ module.exports = new EntitySchema({
       },
       nullable: false,
     },
-    // TODO: Add many-to-many relationship with Subject
-    // This is the inverse side of the relationship defined in Subject.js
-    // Example:
-    // subjects: {
-    //   target: "Subject",
-    //   type: "many-to-many",
-    //   inverseSide: "students",
-    // },
+    subjects: {
+      target: "Subject",
+      type: "many-to-many",
+      inverseSide: "students",
+      joinTable: {
+        name: "student_subjects",
+        joinColumn: {
+          name: "studentId",
+          referencedColumnName: "id",
+        },
+        inverseJoinColumn: {
+          name: "subjectId",
+          referencedColumnName: "id",
+        },
+      },
+    },
   },
 });

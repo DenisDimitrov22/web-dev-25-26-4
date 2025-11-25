@@ -58,16 +58,33 @@
     width: 100%;
   }
 
-  .nav-link {
+  .nav-links {
+    display: flex;
+    gap: 1rem;
     margin-bottom: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .nav-links a {
+    color: var(--p-primary-color);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .nav-links a:hover {
+    text-decoration: underline;
   }
 </style>
 
 <main class="main">
   <div class="content">
-    <div class="nav-link">
-      <a routerLink="/" style="color: var(--p-primary-color); text-decoration: none;">
+    <div class="nav-links">
+      <a routerLink="/">
         ← Back to Students
+      </a>
+      <span>|</span>
+      <a routerLink="/subjects">
+        → Manage Subjects
       </a>
     </div>
 
